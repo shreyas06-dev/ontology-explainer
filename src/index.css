@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+  --color-ink: #0e131a;
+  --color-slate-deep: #151c26;
+  --color-slate-mid: #1f2937;
+  --color-rule-dark: #283344;
+  --color-chalk: #f5f1e8;
+  --color-chalk-muted: #b5bfcc;
+
+  --color-parchment: #f5f1e8;
+  --color-parchment-soft: #fcfaf5;
+  --color-parchment-recess: #ebe5d8;
+  --color-parchment-rule: #d9d1c1;
+  --color-ink-paper: #161b22;
+  --color-ink-muted: #4b5563;
+
+  --color-vermilion: #e34234;
+  --color-vermilion-solid: #c42e20;
+  --color-vermilion-paper-text: #b32619;
+  --color-vermilion-dark-text: #ff7e70;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    background-color: var(--color-ink);
+    color: var(--color-chalk);
+    scroll-behavior: smooth;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft architectural dot-grid drafting surface (airy, not boxy!) */
+.blueprint-dots {
+  background-color: #0e131a;
+  background-image:
+    radial-gradient(circle at 70% 25%, rgba(245, 241, 232, 0.045), transparent 55%),
+    radial-gradient(rgba(245, 241, 232, 0.14) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px;
+}
+
+/* Tactile elevation for floating index cards on dark canvas */
+.card-float {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 10px 26px -10px rgba(0, 0, 0, 0.52);
+}
+
+.card-float-selected {
+  box-shadow:
+    0 0 0 2px #f5f1e8,
+    0 0 0 5px rgba(245, 241, 232, 0.18),
+    0 16px 34px -10px rgba(0, 0, 0, 0.65);
+}
+
+.card-float-crisis {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 28px -10px rgba(227, 66, 52, 0.28);
+}
+
+/* Soft paper card elevation on parchment rail */
+.paper-card {
+  background-color: #fcfaf5;
+  box-shadow:
+    0 1px 2px rgba(22, 27, 34, 0.05),
+    0 6px 18px -10px rgba(22, 27, 34, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One orchestrated, gentle staggered entrance on load */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-stagger {
+  opacity: 0;
+  animation: softRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Kinetic state-change highlight flash (ONLY triggered when an Action fires) */
+@keyframes kineticNodeGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 66, 52, 0.9), 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+  }
+  30% {
+    box-shadow: 0 0 0 8px rgba(227, 66, 52, 0.42), 0 16px 34px -8px rgba(227, 66, 52, 0.38);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 26px -10px rgba(0, 0, 0, 0.52);
+    transform: scale(1);
+  }
+}
+
+.kinetic-flash {
+  animation: kineticNodeGlow 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Traveling dash signal along SVG curve while an action propagates */
+@keyframes kineticEdgeFlow {
+  from {
+    stroke-dashoffset: 64;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+}
+
+.kinetic-edge-pulse {
+  stroke-dasharray: 10 6;
+  animation: kineticEdgeFlow 0.72s linear forwards;
+}
+
+@keyframes deltaArrive {
+  from {
+    background-color: rgba(227, 66, 52, 0.2);
+  }
+  to {
+    background-color: rgba(227, 66, 52, 0.06);
+  }
+}
+
+.delta-arrive {
+  animation: deltaArrive 1.2s ease-out forwards;
+}
+
+/* Subtle refined scrollbars */
+.editorial-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(181, 191, 204, 0.28);
+  border-radius: 999px;
+}
+
+.editorial-scroll-paper::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.editorial-scroll-paper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editorial-scroll-paper::-webkit-scrollbar-thumb {
+  background: rgba(22, 27, 34, 0.2);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-stagger {
+    opacity: 1;
+    animation: none;
+  }
+  .kinetic-flash,
+  .kinetic-edge-pulse,
+  .delta-arrive {
+    animation: none;
+  }
+}
