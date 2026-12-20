@@ -2,6 +2,8 @@
 
 An interactive visual explainer that teaches what an **Ontology** is—and why it goes beyond a passive **Digital Twin**—using a live, plain-English supply-chain scenario.
 
+**Live Demo:** https://shreyas06-dev.github.io/ontology-explainer/
+
 Built with React, TypeScript, Vite, and Tailwind CSS v4.
 
 ---
@@ -62,6 +64,14 @@ src/
     ├── CognitiveLensView.tsx            # Step 3: Normal Day vs. Crisis Mode & takeaway
     └── AuditDrawer.tsx                  # Before/after change log with undo
 ```
+
+---
+
+## Further Reading
+
+- [Palantir Ontology Overview](https://www.palantir.com/docs/foundry/ontology/overview/) — Official documentation on Object Types, Link Types, Action Types, and Functions.
+- [Core Concepts: Semantic vs. Kinetic Elements](https://www.palantir.com/docs/foundry/ontology/core-concepts/) — How an Ontology pairs a data model with operational actions.
+- [What Is a Digital Twin? (IBM)](https://www.ibm.com/topics/what-is-a-digital-twin) — Background on traditional digital twins for comparison.
 
 ---
 
